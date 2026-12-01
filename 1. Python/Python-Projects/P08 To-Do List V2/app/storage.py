@@ -10,18 +10,18 @@ class Storage:
 
     def save_task(self, tasks):
         data = []
+        if data:
+            for task in tasks:
+                data.append({
+                    "id": task.id,
+                    "title": task.title,
+                    "description": task.description,
+                    "priority": task.priority,
+                    "status": task.status
+                })
 
-        for task in tasks:
-            data.append({
-                "id": task.id,
-                "title": task.title,
-                "description": task.description,
-                "priority": task.priority,
-                "status": task.status
-            })
-
-        with open(self.JSON_FILE, "w") as file:
-            json.dump(data, file, indent=4)
+            with open(self.JSON_FILE, "w") as file:
+                json.dump(data, file, indent=4)
 
     def load_task(self):
         try:

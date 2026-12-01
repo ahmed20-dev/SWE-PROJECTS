@@ -1,8 +1,8 @@
 from models import Task
-from validators import Validator
+from validator import Validator
 from manager import Manager
 from storage import Storage
-from datetime import datetime
+
 
 
 storage = Storage()
@@ -58,12 +58,7 @@ def update_task():
     manager.view_task()
 
     task_id = input("Enter the Task ID to update: ")
-
-    try:
-        task_id = int(task_id)
-    except ValueError:
-        print("ID must be a valid number.")
-        return
+    validator.validate_id(task_id)
 
     title = input("Enter task title: ")
     validator.validate_title(title)
