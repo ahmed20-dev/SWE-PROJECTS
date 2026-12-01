@@ -56,20 +56,23 @@ def add_task():
 
 def update_task():
     manager.view_task()
+    try:
+        task_id = input("Enter the Task ID to update: ")
+        validator.validate_id(task_id)
 
-    task_id = input("Enter the Task ID to update: ")
-    validator.validate_id(task_id)
+        title = input("Enter task title: ")
+        validator.validate_title(title)
 
-    title = input("Enter task title: ")
-    validator.validate_title(title)
+        description = input("Enter task description (Optional): ")
 
-    description = input("Enter task description (Optional): ")
+        priority = input("Choose task priority: ")
+        validator.validate_priority(priority)
 
-    priority = input("Choose task priority: ")
-    validator.validate_priority(priority)
+        status = input("Is this task pending or completed: ").lower()
+        validator.validate_status(status)
+    except ValueError as e:
+        print(f"Error: {e}")
 
-    status = input("Is this task pending or completed: ").lower()
-    validator.validate_status(status)
 
     manager.update_task(
         task_id,
