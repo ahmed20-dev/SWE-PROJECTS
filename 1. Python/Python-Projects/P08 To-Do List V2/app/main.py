@@ -34,16 +34,20 @@ def add_task():
         except ValueError as e:
                 print(f"Error: {e}")
 
-    title = input("Enter task title: ")
-    validator.validate_title(title)
+    try:
+        title = input("Enter task title: ")
+        validator.validate_title(title)
 
-    description = input("Enter task description (Optional): ")
+        description = input("Enter task description (Optional): ")
 
-    priority = input("choice task priority: ")
-    validator.validate_priority(priority)
+        priority = input("choice task priority: ").lower()
+        validator.validate_priority(priority)
 
-    status = input("is this task pending or completed: ").lower()
-    validator.validate_status(status)
+        status = input("is this task pending or completed: ").lower()
+        validator.validate_status(status)
+
+    except ValueError as e:
+        print(f"Error: {e}")
 
     task = Task(
         task_id,
@@ -65,7 +69,7 @@ def update_task():
 
         description = input("Enter task description (Optional): ")
 
-        priority = input("Choose task priority: ")
+        priority = input("Choose task priority: ").lower()
         validator.validate_priority(priority)
 
         status = input("Is this task pending or completed: ").lower()
@@ -120,10 +124,3 @@ def main():
 
 if __name__== "__main__":
     main()
-
-
-        
-
-
-
-
