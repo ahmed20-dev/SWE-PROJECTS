@@ -16,6 +16,7 @@ class Validator:
         for task in self.tasks:
             if task.id == task_id:
                 raise ValueError("This ID already exists.")
+        return task_id
 
                         
     def validate_title(self,title):
