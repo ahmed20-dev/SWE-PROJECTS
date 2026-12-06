@@ -24,9 +24,9 @@ class Manager:
         self.storage.save_task(self.tasks)
         print('Task added successfully.')
 
-    def update_task(self, task_id, title, description, priority, status):
+    def update_task(self, updating_id, title, description, priority, status):
         for task in self.tasks:
-            if task.id == task_id:
+            if task.id == updating_id:
                 task.title = title
                 task.description = description
                 task.priority = priority

@@ -18,7 +18,21 @@ class Validator:
                 raise ValueError("This ID already exists.")
         return task_id
 
-                        
+    def validate_updating_id(self, updating_id):
+        try:
+            updating_id = int(updating_id)
+        except:
+            raise ValueError("ID must be a number")
+
+        if updating_id <= 0:
+            raise ValueError("ID must be greater than 0.")
+
+        for task in self.tasks:
+            if task.id != updating_id:
+                raise ValueError("ID must already exist.")
+        return updating_id
+
+
     def validate_title(self,title):
         if not title.strip():
             raise ValueError("Title cannot be empty")

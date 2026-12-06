@@ -12,5 +12,12 @@
         "description": "",
         "priority": "high",
         "status": "pending"
+    },
+    {
+        "id": 3,
+        "title": "DBMS",
+        "description": "SQL",
+        "priority": "high",
+        "status": "completed"
     }
 ]
