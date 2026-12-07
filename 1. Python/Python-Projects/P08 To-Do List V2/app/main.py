@@ -97,7 +97,7 @@ def update_task():
     while True:
         try:
             priority = input("choice task priority: ").lower()
-            validator.validate_priority(priority)
+            updating_id = validator.validate_updating_id(updating_id)
             break
 
         except ValueError as e:
