@@ -1,22 +1,15 @@
 [
     {
         "id": 1,
-        "title": "pyhton",
-        "description": "",
+        "title": "Python",
+        "description": "OOP",
         "priority": "high",
         "status": "pending"
     },
     {
         "id": 2,
         "title": "c++",
-        "description": "",
-        "priority": "high",
-        "status": "pending"
-    },
-    {
-        "id": 3,
-        "title": "DBMS",
-        "description": "SQL",
+        "description": "Basic",
         "priority": "high",
         "status": "completed"
     }

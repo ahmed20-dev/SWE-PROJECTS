@@ -44,19 +44,24 @@ def add_task():
                 print(f"Error: {e}")
 
     description = input("Enter task description (Optional): ")
-    
-    try:
-        priority = input("choice task priority: ").lower()
-        validator.validate_priority(priority)
-    except ValueError as e:
+
+    while True:
+        try:
+            priority = input("choice task priority: ").lower()
+            validator.validate_priority(priority)
+            break
+        
+        except ValueError as e:
+                print(f"Error: {e}")
+
+    while True:
+        try:
+            status = input("is this task pending or completed: ").lower()
+            validator.validate_status(status)
+            break
+
+        except ValueError as e:
             print(f"Error: {e}")
-
-    try:
-        status = input("is this task pending or completed: ").lower()
-        validator.validate_status(status)
-
-    except ValueError as e:
-        print(f"Error: {e}")
 
     task = Task(
         task_id,
@@ -88,19 +93,24 @@ def update_task():
                 print(f"Error: {e}")
 
     description = input("Enter task description (Optional): ")
-    
-    try:
-        priority = input("choice task priority: ").lower()
-        validator.validate_priority(priority)
-    except ValueError as e:
+
+    while True:
+        try:
+            priority = input("choice task priority: ").lower()
+            validator.validate_priority(priority)
+            break
+
+        except ValueError as e:
+                print(f"Error: {e}")
+
+    while True:
+        try:
+            status = input("is this task pending or completed: ").lower()
+            validator.validate_status(status)
+            break
+
+        except ValueError as e:
             print(f"Error: {e}")
-
-    try:
-        status = input("is this task pending or completed: ").lower()
-        validator.validate_status(status)
-
-    except ValueError as e:
-        print(f"Error: {e}")
 
     manager.update_task(
         updating_id,
