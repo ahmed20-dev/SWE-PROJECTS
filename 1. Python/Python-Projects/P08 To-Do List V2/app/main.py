@@ -73,7 +73,12 @@ def add_task():
     manager.add_task(task)
 
 def update_task():
+    if not tasks:
+        print("There are no tasks to Update")
+        return
+    
     manager.view_task()
+    
     while True:
         try:
             updating_id = input("Enter the Task ID to update: ")

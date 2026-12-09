@@ -1,10 +1,10 @@
 [
     {
         "id": 1,
-        "title": "DBMS",
-        "description": "",
+        "title": "Python",
+        "description": "OOP",
         "priority": "high",
-        "status": "pending"
+        "status": "completed"
     },
     {
         "id": 2,
