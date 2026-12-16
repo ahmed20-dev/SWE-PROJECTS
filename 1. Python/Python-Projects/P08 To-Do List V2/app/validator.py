@@ -5,9 +5,11 @@ class Validator:
 
 
     def validate_id(self, task_id):
+        if isinstance(task_id, bool):
+            raise ValueError("ID must be a number.")
         try:
             task_id = int(task_id)
-        except ValueError:
+        except (ValueError, TypeError):
             raise ValueError("Id must be a number.")
 
         if task_id <= 0:
@@ -19,9 +21,11 @@ class Validator:
         return task_id
 
     def validate_updating_id(self, updating_id):
+        if isinstance(updating_id, bool):
+            raise ValueError("ID must be a number.")
         try:
             updating_id = int(updating_id)
-        except:
+        except (ValueError, TypeError):
             raise ValueError("ID must be a number")
 
         if updating_id <= 0:

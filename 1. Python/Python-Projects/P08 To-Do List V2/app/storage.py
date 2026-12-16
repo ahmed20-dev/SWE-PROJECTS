@@ -1,12 +1,16 @@
 import json
 from pathlib import Path
-from models import Task
+from .models import Task
 
 
 class Storage:
 
-    BASE_DIR = Path(__file__).resolve().parent.parent
-    JSON_FILE = BASE_DIR / "data" / "tasks.json"
+    def __init__(self, file_path=None):
+
+        if file_path is None:
+            file_path = Path(__file__).resolve().parent.parent / "data" / "tasks.json"
+
+        self.JSON_FILE = Path(file_path)
 
     def save_task(self, tasks):
         data = []
