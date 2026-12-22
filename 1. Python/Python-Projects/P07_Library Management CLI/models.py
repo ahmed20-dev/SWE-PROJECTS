@@ -23,6 +23,14 @@ class Book:
             "is_available": self.is_available
         }
 
-    
-    def from_dict():
-        pass
+    @classmethod
+    def from_dict(cls, data):
+        return cls(**data)
+
+class Member:
+
+    def __init__(self, member_id, name, borrowed_isbns ):
+        self.member_id = member_id
+        self.name = name
+        self.borrowed_isbns = borrowed_isbns
+
