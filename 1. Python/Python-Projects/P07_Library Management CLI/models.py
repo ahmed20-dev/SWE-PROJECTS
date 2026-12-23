@@ -11,7 +11,7 @@ class Book:
 
 
     def __str__(self):
-        status = "avaliable" if self.is_available else "borrowed"
+        status = "available" if self.is_available else "borrowed"
         return f"{self.title} by {self.author} ({self.year}) - {status}"
 
     def to_dict(self):
@@ -33,4 +33,28 @@ class Member:
         self.member_id = member_id
         self.name = name
         self.borrowed_isbns = borrowed_isbns
+
+        def to_dict(self):
+            pass
+        def from_dict(self):
+            pass
+
+
+class StudentMember(Member):
+
+    @property
+    def max_books(self):
+        return 3
+
+class TeacherMember(Member):
+
+    @property
+    def max_books(self):
+        return 5
+    
+member = Member(1, "Ahmed", ["123", "456"])
+
+
+print(member)
+
 
